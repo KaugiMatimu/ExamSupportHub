@@ -1,8 +1,7 @@
 import { randomUUID } from "node:crypto";
-import { mkdir, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "../../../../lib/auth";
+import { saveStoredFile } from "../../../../lib/media";
 
 export const runtime = "nodejs";
 
@@ -42,11 +41,10 @@ export async function POST(request) {
       return NextResponse.json({ error: "The uploaded file does not match its image type." }, { status: 400 });
     }
 
-    const directory = path.join(process.cwd(), "public", "uploads");
     const filename = `${randomUUID()}.${extension}`;
-    await mkdir(directory, { recursive: true });
-    await writeFile(path.join(directory, filename), bytes, { flag: "wx" });
-    return NextResponse.json({ url: `/uploads/${filename}` }, { status: 201 });
+    const stored = await saveStoredFile({ bytes, contentType: file.type, name: filename, isPublic: true });
+    const url = `/api/uploads/${stored.id}`;
+    return NextResponse.json({ url }, { status: 201 });
   } catch (error) {
     console.error(error);
     return NextResponse.json({ error: "Unable to upload the image." }, { status: 500 });

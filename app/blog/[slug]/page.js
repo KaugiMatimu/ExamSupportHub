@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { readBlogs } from "../../../lib/blogs";
 import { sanitizeArticleHtml } from "../../../lib/sanitize-html";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata({ params }) {
   const resolvedParams = await params;
   const blog = (await readBlogs()).find((item) => item.slug === resolvedParams.slug && item.status === "Published");

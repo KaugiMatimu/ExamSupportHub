@@ -3,6 +3,10 @@ import ReviewsSection from "./components/ReviewsSection";
 import heroStyles from "./hero.module.css";
 import styles from "./services.module.css";
 
+export const metadata = {
+  alternates: { canonical: "/" },
+};
+
 const services = [
   ["Bypass Proctor Exam", "At ExamGuard, we have software to bypass proctoring software. We provide reliable and professional help for online classes, proctored exams, and quizzes. Our team of experts ensures secure handling, high scores, and complete confidentiality so you can achieve academic success without much hassle.", "/assets/img/gallery/online-classes.jpg", [
     "Meazure Learning (ProctorU)",
@@ -110,7 +114,7 @@ export default function HomePage() {
         <p>ExamGuard helps you ace your schoolwork without the hassle, allowing you to achieve academic success from the comfort of your home. No matter what type of exam you are taking or which subject you are studying, get the reliable academic support you need to score high with ease.</p>
       </section>
 
-      <footer className="site-footer"><Link className="brand footer-brand" href="/"><img src="/assets/img/Examguard-logo.webp" alt="" /><span><strong>ExamGuard</strong></span></Link><p>Practical study guidance for online classes, coursework, exams, and certification.</p><Link className="button button-light" href="/quote">Start a request</Link></footer>
+      <footer className="site-footer"><Link className="brand footer-brand" href="/"><img src="/assets/img/Examguard-logo.webp" alt="" /><span><strong>ExamGuard</strong></span></Link><p>Practical study guidance for online classes, coursework, exams, and certification.</p><Link className="button button-light" href="/quote">Start a request</Link><nav aria-label="Contact and legal"><a href="tel:+254740303088">Call +254 740 303 088</a><Link href="#about">About</Link><Link href="/quote">Contact</Link><Link href="/terms">Terms</Link><Link href="/privacy">Privacy</Link></nav></footer>
     </main>
   );
 }

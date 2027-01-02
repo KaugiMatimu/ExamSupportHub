@@ -3,4 +3,7 @@ node_modules/
 .data/
 .env
 .env.local
+.env.*
+!.env.example
+*-firebase-adminsdk-*.json
 npm-debug.log*

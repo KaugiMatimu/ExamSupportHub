@@ -1,0 +1,14 @@
+# ExamGuard
+
+> ExamGuard provides study guidance and support for online classes, coursework, exams, labs, and certifications.
+
+## Public pages
+- [Home](https://examguard.pro/): Overview, services, and About section.
+- [Contact and quote request](https://examguard.pro/quote): Submit a study-support request.
+- [Past work](https://examguard.pro/past-work): Examples of previous work.
+- [Learning materials](https://examguard.pro/learning-materials): Study resources.
+- [Blog](https://examguard.pro/blog): Published study articles.
+- [Terms](https://examguard.pro/terms): Terms of use.
+- [Privacy](https://examguard.pro/privacy): Privacy information.
+
+For contact, use [WhatsApp](https://wa.me/254740303088) or call [+254 740 303 088](tel:+254740303088).

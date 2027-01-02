@@ -32,6 +32,19 @@ export default function AdminPage() {
     setChecking(false);
   }
 
+  async function checkAdminSession() {
+    try {
+      const response = await fetch("/api/admin/session", { cache: "no-store" });
+      if (!response.ok) throw new Error("Unable to check the admin session.");
+      const data = await response.json();
+      if (data.authenticated) await loadOrders();
+      else setChecking(false);
+    } catch (error) {
+      setChecking(false);
+      setLoginError(error.message || "Unable to check the admin session.");
+    }
+  }
+
   async function loadBlogs() {
     const response = await fetch("/api/blogs", { cache: "no-store" });
     if (response.ok) {
@@ -52,7 +65,7 @@ export default function AdminPage() {
     }
   }
 
-  useEffect(() => { loadOrders(); }, []);
+  useEffect(() => { checkAdminSession(); }, []);
   useEffect(() => { if (authenticated) { loadBlogs(); loadReviews(); } }, [authenticated]);
 
   async function login(event) {

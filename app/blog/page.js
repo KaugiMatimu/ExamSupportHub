@@ -2,6 +2,7 @@ import Link from "next/link";
 import { readBlogs } from "../../lib/blogs";
 
 export const metadata = { title: "Study Articles | ExamGuard" };
+export const dynamic = "force-dynamic";
 
 export default async function BlogIndex() {
   const blogs = (await readBlogs()).filter((blog) => blog.status === "Published").sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
