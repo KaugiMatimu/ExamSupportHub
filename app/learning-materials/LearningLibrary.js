@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import UploadedMaterials from "./UploadedMaterials";
 
 const subjects = [
   {
@@ -292,6 +293,8 @@ export default function LearningLibrary() {
           </div>
         </aside>
       </section>
+
+      {!activeSubject && <UploadedMaterials />}
 
       {activeSubject ? (
         <section className="deck-review" aria-labelledby="deck-title">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ReviewsSection from "./components/ReviewsSection";
+import SiteHeader from "./components/SiteHeader";
 import heroStyles from "./hero.module.css";
 import styles from "./services.module.css";
 
@@ -35,20 +36,7 @@ const reviews = [
 export default function HomePage() {
   return (
     <main className="homepage">
-      <header className="site-header">
-        <Link className="brand" href="/"><img src="/assets/img/Examguard-logo.webp" alt="" /><span><strong>ExamGuard</strong><small>Your Exams. Our Support. Your Confidence.</small></span></Link>
-        <nav aria-label="Primary navigation">
-          <Link href="/">Home</Link>
-          <Link href="#how-it-works">How It Works</Link>
-          <Link href="#services">Services</Link>
-          <Link href="/past-work">Past Work</Link>
-          <Link href="/quote">Contact</Link>
-          <Link href="#about">About</Link>
-          <Link href="/blog">Resources</Link>
-          <Link href="/learning-materials">Learning Materials</Link>
-        </nav>
-        <Link className="button button-primary" href="/quote">Get a quote</Link>
-      </header>
+      <SiteHeader subtitle="Your Exams. Our Support. Your Confidence." />
 
       <section className={`hero ${heroStyles.layout}`}>
         <div className={`hero-copy ${heroStyles.copy}`}>

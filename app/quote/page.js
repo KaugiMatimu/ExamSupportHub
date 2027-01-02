@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import SiteHeader from "../components/SiteHeader";
 import { useState } from "react";
 
 export default function QuotePage() {
@@ -26,7 +26,7 @@ export default function QuotePage() {
 
   return (
     <main>
-      <header className="site-header"><Link className="brand" href="/"><img src="/assets/img/Examguard-logo.webp" alt="" /><span><strong>ExamGuard</strong></span></Link><nav aria-label="Primary navigation"><Link href="/">Home</Link><Link href="/#how-it-works">How It Works</Link><Link href="/#services">Services</Link><Link href="/past-work">Past Work</Link><Link href="/quote">Contact</Link><Link href="/#about">About</Link><Link href="/blog">Resources</Link><Link href="/learning-materials">Learning Materials</Link></nav><Link className="button button-primary" href="/quote">Get a quote</Link></header>
+      <SiteHeader />
       <section className="quote-layout">
         <aside className="quote-aside"><p className="eyebrow">Start a request</p><h1>Tell us what you're working toward.</h1><p>Share the course, exam, or certification and we’ll add it to the ExamGuard request queue.</p><div className="aside-image"><img src="/assets/img/gallery/study-planning.jpg" alt="Student organizing a study schedule" /></div></aside>
         <div className="form-panel">

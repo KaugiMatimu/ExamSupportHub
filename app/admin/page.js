@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import LearningMaterialManager from "./LearningMaterialManager";
 import RichTextEditor from "../components/RichTextEditor";
 
 export default function AdminPage() {
@@ -191,6 +192,7 @@ export default function AdminPage() {
           <button className={activeSection === "orders" ? "active" : ""} type="button" onClick={() => setActiveSection("orders")}>Orders</button>
           <button className={activeSection === "blogs" ? "active" : ""} type="button" onClick={() => setActiveSection("blogs")}>Blog posts</button>
           <button className={activeSection === "reviews" ? "active" : ""} type="button" onClick={() => setActiveSection("reviews")}>Reviews</button>
+          <button className={activeSection === "learning-materials" ? "active" : ""} type="button" onClick={() => setActiveSection("learning-materials")}>Learning materials</button>
         </div>
 
         {activeSection === "orders" ? <>
@@ -214,7 +216,7 @@ export default function AdminPage() {
             </form>
             <div className="blog-admin-list"><h2>All articles</h2>{blogs.length === 0 ? <div className="empty-state"><p>No articles yet.</p></div> : blogs.map((blog) => <article className="blog-admin-card" key={blog.id}><div><strong>{blog.title}</strong><small>{blog.status} · {blog.updatedAt ? new Date(blog.updatedAt).toLocaleDateString() : ""}</small></div><div><button className="text-link-button" type="button" onClick={() => editBlog(blog)}>Edit</button><button className="delete-button" type="button" onClick={() => deleteBlog(blog.id)}>Delete</button></div></article>)}</div>
           </div>
-        </> : <>
+        </> : activeSection === "reviews" ? <>
           <div className="admin-heading"><div><p className="eyebrow">Feedback</p><h1>Student reviews</h1></div><span className="live-label"><i /> {reviews.filter((review) => review.status === "Pending").length} pending</span></div>
           {reviewError && <p className="form-error" role="alert">{reviewError}</p>}
           {reviewMessage && <p className="form-message" role="status">{reviewMessage}</p>}
@@ -239,7 +241,7 @@ export default function AdminPage() {
               </article>
             ))}
           </div>
-        </>}
+        </> : <LearningMaterialManager />}
       </section>
     </main>
   );

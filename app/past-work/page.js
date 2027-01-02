@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PastWorkGallery from "./PastWorkGallery";
+import SiteHeader from "../components/SiteHeader";
 import styles from "./past-work.module.css";
 
 export const metadata = {
@@ -10,23 +11,7 @@ export const metadata = {
 export default function PastWorkPage() {
   return (
     <main>
-      <header className="site-header">
-        <Link className="brand" href="/" aria-label="ExamGuard home">
-          <img src="/assets/img/Examguard-logo.webp" alt="" />
-          <span><strong>ExamGuard</strong><small>Past work portfolio</small></span>
-        </Link>
-        <nav aria-label="Primary navigation">
-          <Link href="/">Home</Link>
-          <Link href="/#how-it-works">How It Works</Link>
-          <Link href="/#services">Services</Link>
-          <Link href="/past-work" aria-current="page">Past Work</Link>
-          <Link href="/quote">Contact</Link>
-          <Link href="/#about">About</Link>
-          <Link href="/blog">Resources</Link>
-          <Link href="/learning-materials">Learning Materials</Link>
-        </nav>
-        <Link className="button button-primary" href="/quote">Get a quote</Link>
-      </header>
+      <SiteHeader subtitle="Past work portfolio" />
 
       <section className={styles.hero} aria-labelledby="past-work-title">
         <div>

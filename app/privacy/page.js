@@ -1,4 +1,4 @@
-import Link from "next/link";
+import SiteHeader from "../components/SiteHeader";
 
 export const metadata = {
   title: "Privacy | ExamGuard",
@@ -8,10 +8,7 @@ export const metadata = {
 export default function PrivacyPage() {
   return (
     <main className="legal-page">
-      <header className="site-header">
-        <Link className="brand" href="/"><img src="/assets/img/Examguard-logo.webp" alt="" /><span><strong>ExamGuard</strong></span></Link>
-        <nav aria-label="Primary navigation"><Link href="/">Home</Link><Link href="/#about">About</Link><Link href="/quote">Contact</Link></nav>
-      </header>
+      <SiteHeader />
       <article>
         <p className="eyebrow">ExamGuard</p>
         <h1>Privacy</h1>

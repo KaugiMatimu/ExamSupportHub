@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { EditorContent, Extension, useEditor } from "@tiptap/react";
+import { EditorContent, Extension, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Image from "@tiptap/extension-image";
 import Link from "@tiptap/extension-link";
@@ -101,8 +101,7 @@ export default function RichTextEditor({ value, onChange, placeholder }) {
     });
   }
 
-  function applyLink(event) {
-    event.preventDefault();
+  function applyLink() {
     if (!editor || !linkDialog) return;
 
     const text = linkDialog.text.trim();
@@ -125,8 +124,13 @@ export default function RichTextEditor({ value, onChange, placeholder }) {
     setLinkDialog(null);
   }
 
-  const headingLevel = [1, 2, 3, 4, 5, 6].find((level) => editor?.isActive("heading", { level }));
-  const currentStyle = headingLevel ? `h${headingLevel}` : "p";
+  const currentStyle = useEditorState({
+    editor,
+    selector: ({ editor: currentEditor }) => {
+      const headingLevel = [1, 2, 3, 4, 5, 6].find((level) => currentEditor?.isActive("heading", { level }));
+      return headingLevel ? `h${headingLevel}` : "p";
+    },
+  }) || "p";
 
   if (!editor) return <div className="rich-editor"><div className="editor-loading">Loading editor...</div></div>;
 
@@ -161,9 +165,13 @@ export default function RichTextEditor({ value, onChange, placeholder }) {
           }}
           onKeyDown={(event) => {
             if (event.key === "Escape") setLinkDialog(null);
+            if (event.key === "Enter" && event.target instanceof HTMLInputElement) {
+              event.preventDefault();
+              applyLink();
+            }
           }}
         >
-          <form className="editor-link-dialog" role="dialog" aria-modal="true" aria-labelledby="editor-link-title" onSubmit={applyLink}>
+          <div className="editor-link-dialog" role="dialog" aria-modal="true" aria-labelledby="editor-link-title">
             <h2 id="editor-link-title">Insert link</h2>
             <label>
               Text to display
@@ -176,9 +184,9 @@ export default function RichTextEditor({ value, onChange, placeholder }) {
             <div className="editor-link-actions">
               {linkDialog.href && <button type="button" className="editor-link-remove" onClick={removeLink}>Remove link</button>}
               <button type="button" className="button button-outline" onClick={() => setLinkDialog(null)}>Cancel</button>
-              <button type="submit" className="button button-primary">Apply</button>
+              <button type="button" className="button button-primary" onClick={applyLink}>Apply</button>
             </div>
-          </form>
+          </div>
         </div>
       )}
     </div>
